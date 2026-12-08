@@ -1,0 +1,309 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    background: #1a1a2e;
+    font-family: 'Courier New', Courier, monospace;
+    color: #eee;
+}
+
+#gameContainer {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    border: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #1a1a2e;
+}
+
+/* UI Panels */
+.ui-panel {
+    position: absolute;
+    background: rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    border: 3px solid #ffab4a;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(181,98,0,0.3);
+    z-index: 1000;
+    display: none;
+}
+#loadingScreen {
+    padding: 50px;
+}
+
+.ui-panel.active {
+    display: block;
+}
+
+.ui-panel h1 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 40px;
+    text-shadow: 0 0 20px rgba(181,98,0,0.5);
+}
+
+.ui-panel h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 35px;
+    text-shadow: 0 0 20px rgba(181,98,0,0.5);
+}
+
+#virtualJoystick {
+    display: none;
+    position: absolute;
+    left: calc(50px * var(--hud-scale));
+    bottom: calc(70px * var(--hud-scale));
+    width: calc(96px * var(--hud-scale));
+    height: calc(96px * var(--hud-scale));
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+#joystickKnob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(40px * var(--hud-scale));
+    height: calc(40px * var(--hud-scale));
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+body.is-touch #virtualJoystick,
+body.show-joystick #virtualJoystick {
+    display: block;
+}
+
+/* Buttons */
+button {
+    background: #d8943a;
+    color: white;
+    border: 2px solid #ffab4a;
+    padding: 12px 24px;
+    margin: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(181,98,0,0.2);
+}
+
+button:hover {
+    background: #ffab4a;
+    box-shadow: 0 0 25px rgba(181,98,0,0.5);
+    transform: translateY(-2px);
+    
+}
+/* HUD */
+#hud {
+    display: none;
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1000;
+    --hud-scale: 1;
+}
+
+#timer {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 20px rgba(181,98,0,0.9);
+    font-weight: 700;
+}
+
+#killCounter {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 20px rgba(181,98,0,0.9);
+    font-weight: 700;
+}
+
+/* #healthBarContainer {
+    position: absolute;
+    bottom: 25px;
+    left: 25%;
+    background: rgba(0,0,0,0.5);
+    border: 3px solid #eee;
+    width: 50%;
+    height: 25px;
+    overflow: hidden;
+    transform: skewX(-20deg);
+    box-shadow: 6px 6px 0px #4a9eff;
+}
+
+#healthBarFill {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#healthBarFill::before, #healthBarFill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: scaleX(var(--health-pct, 1));
+    transform-origin: left;
+}
+
+#healthBarFill::before {
+    background: linear-gradient(90deg, #ffb3c1 85%, #ffffff 85%);
+    transition: transform 0.6s ease-out 0.5s;
+    z-index: 1;
+}
+
+#healthBarFill::after {
+    background: linear-gradient(#ff5f6d 50%, #d90429 50%);
+    transition: transform 0.2s ease-out;
+    z-index: 2;
+} */
+
+#healthBarContainer {
+    position: absolute;
+    bottom: 40px;
+    left: 80%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(8px * var(--hud-scale));
+    padding: calc(4px * var(--hud-scale)) calc(8px * var(--hud-scale));
+    pointer-events: none;
+}
+
+.heart {
+    position: relative;
+    width: calc(32px * var(--hud-scale));
+    height: calc(32px * var(--hud-scale));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1);
+}
+
+.heart img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.heart .heart-base {
+    z-index: 1;
+}
+
+.heart .heart-flash {
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes heartPopToDefault {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.14);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes heartWhiteToEmpty {
+    0% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.heart.empty {
+    animation: heartPopToDefault 0.8s ease-out forwards;
+}
+
+.heart.empty .heart-flash {
+    animation: heartWhiteToEmpty 0.8s ease-out forwards;
+}
+
+.heart.filled {
+    animation: none;
+    transform: scale(1);
+}
+
+.heart.filled .heart-flash {
+    animation: none;
+    opacity: 0;
+}
+
+#missionBriefing {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: pre-line;
+    font-size: clamp(16px, calc(30px * var(--hud-scale)), 30px);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 20px rgba(181,98,0,0.9);
+    font-weight: 700;
+    text-align: center;
+    width: 90%;
+    max-width: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#missionBriefing.visible {
+    opacity: 1;
+}
+
+.controls-list {
+    margin-top: 20px;
+    font-size: 12px;
+}
